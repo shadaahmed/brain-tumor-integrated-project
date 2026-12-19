@@ -1,1 +1,9 @@
-
+[server]
+maxUploadSize = 10
+address = "localhost"
+[theme]
+base = "light"
+primaryColor = "#146B79"
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#EAF0F3"
+textColor = "#173044"
