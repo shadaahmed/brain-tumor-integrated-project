@@ -1,0 +1,153 @@
+{
+  "image_width": 526,
+  "image_height": 555,
+  "classification": [
+    {
+      "member": "ayah",
+      "assignment": 2,
+      "model": "densenet121_improved.keras",
+      "class_id": 1,
+      "class_name": "Tumor",
+      "confidence": 0.9991236329078674,
+      "confidence_type": "model_probability",
+      "tumor_probability": 0.9991236329078674,
+      "decision_score": null,
+      "inference_time_ms": 1483.78,
+      "status": "ok"
+    },
+    {
+      "member": "layan",
+      "assignment": 2,
+      "model": "resnet50_improved.keras",
+      "class_id": 1,
+      "class_name": "Tumor",
+      "confidence": 0.9999985098838806,
+      "confidence_type": "model_probability",
+      "tumor_probability": 0.9999985098838806,
+      "decision_score": null,
+      "inference_time_ms": 795.47,
+      "status": "ok"
+    },
+    {
+      "member": "retaj",
+      "assignment": 2,
+      "model": "T3_2_final_finetune_model.keras",
+      "class_id": 1,
+      "class_name": "Tumor",
+      "confidence": 1.0,
+      "confidence_type": "model_probability",
+      "tumor_probability": 1.0,
+      "decision_score": null,
+      "inference_time_ms": 1462.86,
+      "status": "ok"
+    },
+    {
+      "member": "shada",
+      "assignment": 2,
+      "model": "EfficientNetB0_Improved.keras",
+      "class_id": 1,
+      "class_name": "Tumor",
+      "confidence": 0.9960852861404419,
+      "confidence_type": "model_probability",
+      "tumor_probability": 0.9960852861404419,
+      "decision_score": null,
+      "inference_time_ms": 2432.48,
+      "status": "ok"
+    }
+  ],
+  "detection": [
+    {
+      "member": "shada",
+      "model": "yolo",
+      "image_width": 526,
+      "image_height": 555,
+      "predictions": [
+        {
+          "class_id": 1,
+          "class_name": "Meningioma",
+          "confidence": 0.6909775137901306,
+          "box": [
+            245.1689453125,
+            184.2186279296875,
+            375.017333984375,
+            317.7528076171875
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "Glioma",
+          "confidence": 0.557682991027832,
+          "box": [
+            249.55226135253906,
+            184.6717987060547,
+            375.6728210449219,
+            318.2807922363281
+          ]
+        }
+      ],
+      "inference_time_ms": 946.22,
+      "status": "ok",
+      "preview_path": "results\\unified\\a4_test\\detection\\shada_boxes.png"
+    }
+  ],
+  "segmentation": [
+    {
+      "member": "shada",
+      "model": "U-Net",
+      "inference_time": 0.271796799992444,
+      "status": "ok",
+      "inference_time_ms": 271.8,
+      "mask_path": "results\\unified\\a4_test\\segmentation\\shada_mask.png",
+      "overlay_path": "results\\unified\\a4_test\\segmentation\\shada_overlay.png"
+    }
+  ],
+  "fusion": {
+    "model_level": {
+      "method": "equal_weight_probability_average",
+      "models": {
+        "ayah": "densenet121_improved.keras",
+        "layan": "resnet50_improved.keras",
+        "retaj": "T3_2_final_finetune_model.keras",
+        "shada": "EfficientNetB0_Improved.keras"
+      },
+      "tumor_probabilities": {
+        "ayah": 0.9991236329078674,
+        "layan": 0.9999985098838806,
+        "retaj": 1.0,
+        "shada": 0.9960852861404419
+      },
+      "status": "ok",
+      "class_id": 1,
+      "class_name": "Tumor",
+      "tumor_probability": 0.9988018572330475,
+      "confidence": 0.9988018572330475,
+      "weights": {
+        "ayah": 0.25,
+        "layan": 0.25,
+        "retaj": 0.25,
+        "shada": 0.25
+      },
+      "inference_time_ms": 0.091
+    },
+    "feature_level": {
+      "method": "HOG + frozen EfficientNetB0 + Logistic Regression",
+      "status": "ok",
+      "class_id": 1,
+      "class_name": "Tumor",
+      "tumor_probability": 0.9999312796014577,
+      "confidence": 0.9999312796014577,
+      "inference_time_ms": 2946.4
+    }
+  },
+  "task_time_ms": {
+    "classification": 47791.65,
+    "detection": 13254.12,
+    "segmentation": 11612.67
+  },
+  "summary": {
+    "attempted": 6,
+    "successful": 6,
+    "failed": 0
+  },
+  "total_time_ms": 78167.54
+}

@@ -1,0 +1,4 @@
+# Install into the existing working .venv312; do not upgrade working ML packages.
+streamlit>=1.40,<2
+# Needed for PyTorch segmentation; install only after torch and torchvision.
+# segmentation-models-pytorch

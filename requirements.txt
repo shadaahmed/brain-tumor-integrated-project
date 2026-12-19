@@ -1,0 +1,16 @@
+# Full project dependencies (Python 3.12); see README for staged CPU installation.
+tensorflow==2.20.0
+keras==3.15.1
+numpy
+opencv-python
+scikit-learn
+joblib
+Pillow
+torch
+torchvision
+ultralytics
+segmentation-models-pytorch
+scikit-image
+matplotlib
+pandas
+streamlit>=1.40,<2

@@ -1,0 +1,4 @@
+﻿Method,CV Accuracy (Mean +/- SD),CV Precision (Mean +/- SD),CV Recall (Mean +/- SD),CV F1-score (Mean +/- SD),Test Accuracy,Test Precision,Test Recall,Test F1-score
+Feature-Level Fusion,98.08% +/- 1.09%,98.26% +/- 0.78%,97.88% +/- 1.43%,98.07% +/- 1.10%,98.67%,98.24%,99.11%,98.67%
+Model-Level Fusion,98.75% +/- 0.75%,98.54% +/- 1.43%,98.98% +/- 0.76%,98.75% +/- 0.74%,98.67%,97.82%,99.56%,98.68%
+Retaj (best of four),98.75% +/- 0.64%,98.98% +/- 0.60%,98.51% +/- 0.85%,98.74% +/- 0.65%,98.67%,97.40%,100.00%,98.68%
